@@ -1,0 +1,32 @@
+---------------------------Leetcode 1760---------------------------
+
+from typing import List
+
+class Solution:
+    def minimumSize(self, nums: List[int], maxOperations: int) -> int:
+        left, right = 1, max(nums)
+
+        while left < right:
+            mid = (left + right) // 2
+            operations = 0
+            for a in nums:
+                operations += (a - 1) // mid
+
+            if operations > maxOperations:
+                left = mid + 1
+            else:
+                right = mid
+
+        return left
+
+---------------------------Leetcode 1665---------------------------
+
+class Solution:
+    def minimumEffort(self, tasks: List[List[int]]) -> int:
+        tasks.sort(key=lambda a: a[1] - a[0])
+        res = 0
+        
+        for a, m in tasks:
+            res = max(res + a, m)
+            
+        return res
